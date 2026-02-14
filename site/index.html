@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utrecht Bicycle Count Visualization 2018</title>
+    
+    <!-- MapLibre GL JS -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet">
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        /* Header Panel */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-card .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        /* Map Container */
+        #map {
+            width: 100%;
+            height: calc(100vh - 220px);
+        }
+        
+        /* Popup/Modal */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .popup-overlay.active {
+            display: flex;
+        }
+        
+        .popup-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .popup-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .popup-header h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .popup-header .location-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .direction-info {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .direction-info strong {
+            color: #667eea;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .popup-body {
+            padding: 30px;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-stat {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .summary-stat .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .summary-stat .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .chart-container {
+            margin-bottom: 30px;
+        }
+        
+        .chart-container h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        /* Legend */
+        .legend {
+            position: absolute;
+            bottom: 30px;
+            right: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            font-size: 13px;
+            z-index: 10;
+        }
+        
+        .legend-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            #map {
+                height: calc(100vh - 280px);
+            }
+            
+            .popup-content {
+                max-height: 95vh;
+            }
+            
+            .chart-wrapper {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Panel -->
+    <div class="header">
+        <h1>🚴 Utrecht Mobility Research 2018</h1>
+        <div class="subtitle">Interactive visualization of bicycle and moped count data from 15 monitoring locations</div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Time Period</div>
+                <div class="value" style="font-size: 18px;">Jan - Sep 2018</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Locations</div>
+                <div class="value">15</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Total Cyclists</div>
+                <div class="value" id="total-cyclists">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Total Mopeds</div>
+                <div class="value" id="total-mopeds">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Measurements</div>
+                <div class="value" id="total-measurements">-</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Map Container -->
+    <div id="map"></div>
+    
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-title">Traffic Volume</div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #e74c3c;"></div>
+            <span>High (>8M)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #f39c12;"></div>
+            <span>Medium (2-8M)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background: #3498db;"></div>
+            <span>Low (<2M)</span>
+        </div>
+    </div>
+    
+    <!-- Popup Modal -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <div>
+                    <h2 id="popup-title">Location Name</h2>
+                    <div class="location-details" id="popup-details">Road segment</div>
+                    <div class="direction-info" id="popup-directions">
+                        <div><strong>Direction 1:</strong> <span id="popup-dir1">-</span></div>
+                        <div><strong>Direction 2:</strong> <span id="popup-dir2">-</span></div>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closePopup()">&times;</button>
+            </div>
+            <div class="popup-body">
+                <div class="summary-stats">
+                    <div class="summary-stat">
+                        <div class="label">Total Cyclists</div>
+                        <div class="value" id="popup-cyclists">-</div>
+                    </div>
+                    <div class="summary-stat" style="border-left-color: #e74c3c;">
+                        <div class="label">Total Mopeds</div>
+                        <div class="value" id="popup-mopeds">-</div>
+                    </div>
+                    <div class="summary-stat" style="border-left-color: #27ae60;">
+                        <div class="label">Measurements</div>
+                        <div class="value" id="popup-measurements">-</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>📊 Daily Cyclist Counts by Direction</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="cyclists-chart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>📊 Daily Moped Counts by Direction</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="mopeds-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let map;
+        let cyclistsChart;
+        let mopedsChart;
+        
+        // Initialize map
+        function initMap() {
+            map = new maplibregl.Map({
+                container: 'map',
+                style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+                center: [5.12, 52.09],
+                zoom: 11.5
+            });
+            
+            map.addControl(new maplibregl.NavigationControl(), 'top-left');
+            
+            map.on('load', () => {
+                loadLocations();
+            });
+        }
+        
+        // Load location data
+        async function loadLocations() {
+            try {
+                const response = await fetch('data/locations.geojson');
+                const data = await response.json();
+                
+                // Calculate totals for header
+                let totalCyclists = 0;
+                let totalMopeds = 0;
+                let totalMeasurements = 0;
+                
+                data.features.forEach(feature => {
+                    totalCyclists += feature.properties.total_cyclists;
+                    totalMopeds += feature.properties.total_mopeds;
+                    totalMeasurements += feature.properties.total_measurements;
+                });
+                
+                // Update header stats
+                document.getElementById('total-cyclists').textContent = formatNumber(totalCyclists);
+                document.getElementById('total-mopeds').textContent = formatNumber(totalMopeds);
+                document.getElementById('total-measurements').textContent = formatNumber(totalMeasurements);
+                
+                // Add source
+                map.addSource('locations', {
+                    type: 'geojson',
+                    data: data
+                });
+                
+                // Add circle layer with color gradient
+                map.addLayer({
+                    id: 'location-circles',
+                    type: 'circle',
+                    source: 'locations',
+                    paint: {
+                        'circle-radius': [
+                            'interpolate',
+                            ['linear'],
+                            ['get', 'total_traffic'],
+                            1000000, 12,
+                            18000000, 24
+                        ],
+                        'circle-color': [
+                            'interpolate',
+                            ['linear'],
+                            ['get', 'total_traffic'],
+                            1000000, '#3498db',   // Blue (low)
+                            5000000, '#f39c12',   // Orange (medium)
+                            15000000, '#e74c3c'   // Red (high)
+                        ],
+                        'circle-stroke-width': 2,
+                        'circle-stroke-color': '#ffffff',
+                        'circle-opacity': 0.8
+                    }
+                });
+                
+                // Add hover effect
+                map.on('mouseenter', 'location-circles', () => {
+                    map.getCanvas().style.cursor = 'pointer';
+                });
+                
+                map.on('mouseleave', 'location-circles', () => {
+                    map.getCanvas().style.cursor = '';
+                });
+                
+                // Add click handler
+                map.on('click', 'location-circles', (e) => {
+                    const feature = e.features[0];
+                    showPopup(feature.properties);
+                });
+                
+            } catch (error) {
+                console.error('Error loading locations:', error);
+            }
+        }
+        
+        // Show popup with location details
+        async function showPopup(properties) {
+            // Update popup header
+            document.getElementById('popup-title').textContent = properties.name;
+            document.getElementById('popup-details').textContent = properties.road_segment;
+            document.getElementById('popup-dir1').textContent = properties.direction1 || 'Direction 1';
+            document.getElementById('popup-dir2').textContent = properties.direction2 || 'Direction 2';
+            
+            // Update summary stats
+            document.getElementById('popup-cyclists').textContent = formatNumber(properties.total_cyclists);
+            document.getElementById('popup-mopeds').textContent = formatNumber(properties.total_mopeds);
+            document.getElementById('popup-measurements').textContent = formatNumber(properties.total_measurements);
+            
+            // Load time-series data
+            const locationId = String(properties.id).padStart(2, '0');
+            try {
+                const response = await fetch(`data/timeseries_${locationId}.json`);
+                const timeSeriesData = await response.json();
+                
+                // Render charts with direction labels
+                renderCyclistsChart(timeSeriesData, properties.direction1, properties.direction2);
+                renderMopedsChart(timeSeriesData, properties.direction1, properties.direction2);
+                
+            } catch (error) {
+                console.error('Error loading time-series data:', error);
+            }
+            
+            // Show popup
+            document.getElementById('popup').classList.add('active');
+        }
+        
+        // Close popup
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+        }
+        
+        // Render cyclists chart
+        function renderCyclistsChart(data, direction1Label, direction2Label) {
+            const ctx = document.getElementById('cyclists-chart');
+            
+            if (cyclistsChart) {
+                cyclistsChart.destroy();
+            }
+            
+            const dates = data.cyclists_direction1.map(d => d.date.split('T')[0]);
+            
+            // Use provided direction labels or defaults
+            const dir1 = direction1Label || 'Direction 1';
+            const dir2 = direction2Label || 'Direction 2';
+            
+            cyclistsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: dir1,
+                            data: data.cyclists_direction1.map(d => d.count),
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: dir2,
+                            data: data.cyclists_direction2.map(d => d.count),
+                            borderColor: '#e67e22',
+                            backgroundColor: 'rgba(230, 126, 34, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatNumber(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                maxTicksLimit: 12
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatNumber(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Render mopeds chart
+        function renderMopedsChart(data, direction1Label, direction2Label) {
+            const ctx = document.getElementById('mopeds-chart');
+            
+            if (mopedsChart) {
+                mopedsChart.destroy();
+            }
+            
+            const dates = data.mopeds_direction1.map(d => d.date.split('T')[0]);
+            
+            // Use provided direction labels or defaults
+            const dir1 = direction1Label || 'Direction 1';
+            const dir2 = direction2Label || 'Direction 2';
+            
+            mopedsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: dir1,
+                            data: data.mopeds_direction1.map(d => d.count),
+                            borderColor: '#27ae60',
+                            backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: dir2,
+                            data: data.mopeds_direction2.map(d => d.count),
+                            borderColor: '#9b59b6',
+                            backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatNumber(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                maxTicksLimit: 12
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatNumber(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Format number with thousands separator
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        
+        // Close popup when clicking overlay
+        document.getElementById('popup').addEventListener('click', (e) => {
+            if (e.target.id === 'popup') {
+                closePopup();
+            }
+        });
+        
+        // Initialize on page load
+        initMap();
+    </script>
+</body>
+</html>

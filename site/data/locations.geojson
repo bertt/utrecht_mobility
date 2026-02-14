@@ -1,0 +1,320 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 1655048,
+        "name": "Dominee Martin Luther Kinglaan",
+        "road_segment": "Ter hoogte van brug over Amsterdam-Rijnkanaal",
+        "id": 1,
+        "direction2": "Ri. Zuidwest (A2 - Stad UIT)",
+        "total_measurements": 26127,
+        "direction1": "Ri. Noordoost (24 Oktoberplein - Stad IN)",
+        "total_mopeds": 156890,
+        "total_cyclists": 1498158
+      },
+      "geometry": {
+        "coordinates": [
+          5.081251,
+          52.079037
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 3778493,
+        "name": "Vleutenseweg",
+        "road_segment": "Ter hoogte van brug over Amsterdam-Rijnkanaal",
+        "id": 2,
+        "direction2": "Ri. West (Verlengde Vleutenseweg - Stad UIT)",
+        "total_measurements": 26128,
+        "direction1": "Ri. Oost (Thomas a Kempisweg - Stad IN)",
+        "total_mopeds": 278357,
+        "total_cyclists": 3500136
+      },
+      "geometry": {
+        "coordinates": [
+          5.077241,
+          52.097668
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 2446834,
+        "name": "Kanaalweg",
+        "road_segment": "Tussen Socratesbrug en Balijebrug",
+        "id": 3,
+        "direction2": "Ri. Zuid (Socratesbrug - Stad UIT)",
+        "total_measurements": 26127,
+        "direction1": "Ri. Noord (Balijebrug - Stad IN)",
+        "total_mopeds": 263828,
+        "total_cyclists": 2183006
+      },
+      "geometry": {
+        "coordinates": [
+          5.110506,
+          52.071706
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 16394365,
+        "name": "Vredenburg",
+        "road_segment": "Tussen Catharijnesingel en St Jacobsstraat",
+        "id": 4,
+        "direction2": "Ri. West (Catharijnesingel - Centrum UIT)",
+        "total_measurements": 26127,
+        "direction1": "Ri. Oost (St Jacobsstraat - Centrum IN)",
+        "total_mopeds": 611165,
+        "total_cyclists": 15783200
+      },
+      "geometry": {
+        "coordinates": [
+          5.113132,
+          52.09297
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 9103194,
+        "name": "Amsterdamsestraatweg",
+        "road_segment": "Tussen Herenweg en Weerdsingel Westzijde",
+        "id": 5,
+        "direction2": "Ri. Noordwest (Herenweg - Centrum UIT)",
+        "total_measurements": 26133,
+        "direction1": "Ri. Zuidoost (Weerdsingel Westzijde - Centrum IN)",
+        "total_mopeds": 337388,
+        "total_cyclists": 8765806
+      },
+      "geometry": {
+        "coordinates": [
+          5.108934,
+          52.095654
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 5562816,
+        "name": "Lucasbrug",
+        "road_segment": "Tussen Maliesingel en Lucasbolwerk",
+        "id": 6,
+        "direction2": "Ri. Oost (Maliesingel - Centrum UIT)",
+        "total_measurements": 26127,
+        "direction1": "Ri. West (Lucasbolwerk - Centrum IN)",
+        "total_mopeds": 140306,
+        "total_cyclists": 5422510
+      },
+      "geometry": {
+        "coordinates": [
+          5.127212,
+          52.092807
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 2829431,
+        "name": "Maliesingel",
+        "road_segment": "Tussen Zonstraat en H de Grootstraat",
+        "id": 7,
+        "direction2": "Ri. Zuid (Zonstraat - Stad UIT)",
+        "total_measurements": 26130,
+        "direction1": "Ri. Noord (H de Grootstraat - Stad IN)",
+        "total_mopeds": 171747,
+        "total_cyclists": 2657684
+      },
+      "geometry": {
+        "coordinates": [
+          5.12921,
+          52.08631
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 1594725,
+        "name": "Venuslaan",
+        "road_segment": "Ter hoogte van spoorlijn",
+        "id": 8,
+        "direction2": "Ri. Oost (Waterlinieweg - Centrum UIT)",
+        "total_measurements": 26126,
+        "direction1": "Ri. West (Tolsteegsingel - Centrum IN)",
+        "total_mopeds": 68455,
+        "total_cyclists": 1526270
+      },
+      "geometry": {
+        "coordinates": [
+          5.131936,
+          52.079065
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 10982828,
+        "name": "Biltstraat",
+        "road_segment": "Ten westen van de Berekuil",
+        "id": 9,
+        "direction2": "Ri. Oost (Berekuil - Stad UIT)",
+        "total_measurements": 26129,
+        "direction1": "Ri. West (Wiitevrouwensingel - Stad IN)",
+        "total_mopeds": 207308,
+        "total_cyclists": 10775520
+      },
+      "geometry": {
+        "coordinates": [
+          5.142705,
+          52.09612
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 4044190,
+        "name": "Archimedeslaan",
+        "road_segment": "Ter hoogte van viaduct A27",
+        "id": 10,
+        "direction2": "Ri. Oost (De Uithof - Stad UIT)",
+        "total_measurements": 26130,
+        "direction1": "Ri. West (Pythagoraslaan - Stad IN)",
+        "total_mopeds": 76992,
+        "total_cyclists": 3967198
+      },
+      "geometry": {
+        "coordinates": [
+          5.16164,
+          52.086395
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 5188247,
+        "name": "Weg tot de Wetenschap",
+        "road_segment": "Ter hoogte van viaduct A27",
+        "id": 11,
+        "direction2": "Ri. Oost (De Uithof - Stad UIT)",
+        "total_measurements": 26131,
+        "direction1": "Ri. West (Herculeslaan - Stad IN)",
+        "total_mopeds": 200654,
+        "total_cyclists": 4987593
+      },
+      "geometry": {
+        "coordinates": [
+          5.161633,
+          52.084271
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 1151634,
+        "name": "Jagerskade",
+        "road_segment": "Ten noordwesten van de Loevenhoutsedijk",
+        "id": 12,
+        "direction2": "Ri. Noordwest (Zandpad - Stad UIT)",
+        "total_measurements": 26126,
+        "direction1": "Ri. Zuidoost (Loevenhoutsedijk - Stad IN)",
+        "total_mopeds": 24489,
+        "total_cyclists": 1127145
+      },
+      "geometry": {
+        "coordinates": [
+          5.107287,
+          52.106755
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 2324087,
+        "name": "Daphne Schippersbrug",
+        "road_segment": "Ter hoogte van Amsterdam-Rijnkanaal",
+        "id": 13,
+        "direction2": "Ri. West (Stadsbaan Leidsche Rijn - Stad UIT)",
+        "total_measurements": 26127,
+        "direction1": "Ri. Oost (Victor Hugoplantsoen - Stad IN)",
+        "total_mopeds": 59918,
+        "total_cyclists": 2264169
+      },
+      "geometry": {
+        "coordinates": [
+          5.078735,
+          52.087174
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 561798,
+        "name": "Cremerstraat",
+        "road_segment": "Ten noordwesten van de Daalsetunnel",
+        "id": 14,
+        "direction2": "Ri. Noord (PA de Genestetstraat - Stad UIT)",
+        "total_measurements": 26136,
+        "direction1": "Ri. Zuid (JJA Goeverneurstraat - Stad IN)",
+        "total_mopeds": 14718,
+        "total_cyclists": 547080
+      },
+      "geometry": {
+        "coordinates": [
+          5.104782,
+          52.094218
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "total_traffic": 546900,
+        "name": "Kardinaal de Jongweg",
+        "road_segment": "Ten westen van de Blauwkapelseweg",
+        "id": 15,
+        "direction2": "Ri. Oost (Van Everdingenlaan - Stad UIT)",
+        "total_measurements": 26127,
+        "direction1": "Ri. West (Blauwkapelseweg - Stad IN)",
+        "total_mopeds": 27223,
+        "total_cyclists": 519677
+      },
+      "geometry": {
+        "coordinates": [
+          5.133474,
+          52.102845
+        ],
+        "type": "Point"
+      }
+    }
+  ]
+}

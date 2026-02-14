@@ -1,0 +1,16 @@
+id,name,road_segment,direction1,direction2,lon,lat,total_cyclists,total_mopeds,total_measurements
+1,Dominee Martin Luther Kinglaan,Ter hoogte van brug over Amsterdam-Rijnkanaal,Ri. Noordoost (24 Oktoberplein - Stad IN),Ri. Zuidwest (A2 - Stad UIT),5.081251,52.079037,1498158,156890,26127
+2,Vleutenseweg,Ter hoogte van brug over Amsterdam-Rijnkanaal,Ri. Oost (Thomas a Kempisweg - Stad IN),Ri. West (Verlengde Vleutenseweg - Stad UIT),5.077241,52.097668,3500136,278357,26128
+3,Kanaalweg,Tussen Socratesbrug en Balijebrug,Ri. Noord (Balijebrug - Stad IN),Ri. Zuid (Socratesbrug - Stad UIT),5.110506,52.071706,2183006,263828,26127
+4,Vredenburg,Tussen Catharijnesingel en St Jacobsstraat,Ri. Oost (St Jacobsstraat - Centrum IN),Ri. West (Catharijnesingel - Centrum UIT),5.113132,52.09297,15783200,611165,26127
+5,Amsterdamsestraatweg,Tussen Herenweg en Weerdsingel Westzijde,Ri. Zuidoost (Weerdsingel Westzijde - Centrum IN),Ri. Noordwest (Herenweg - Centrum UIT),5.108934,52.095654,8765806,337388,26133
+6,Lucasbrug,Tussen Maliesingel en Lucasbolwerk,Ri. West (Lucasbolwerk - Centrum IN),Ri. Oost (Maliesingel - Centrum UIT),5.127212,52.092807,5422510,140306,26127
+7,Maliesingel,Tussen Zonstraat en H de Grootstraat,Ri. Noord (H de Grootstraat - Stad IN),Ri. Zuid (Zonstraat - Stad UIT),5.12921,52.08631,2657684,171747,26130
+8,Venuslaan,Ter hoogte van spoorlijn,Ri. West (Tolsteegsingel - Centrum IN),Ri. Oost (Waterlinieweg - Centrum UIT),5.131936,52.079065,1526270,68455,26126
+9,Biltstraat,Ten westen van de Berekuil,Ri. West (Wiitevrouwensingel - Stad IN),Ri. Oost (Berekuil - Stad UIT),5.142705,52.09612,10775520,207308,26129
+10,Archimedeslaan,Ter hoogte van viaduct A27,Ri. West (Pythagoraslaan - Stad IN),Ri. Oost (De Uithof - Stad UIT),5.16164,52.086395,3967198,76992,26130
+11,Weg tot de Wetenschap,Ter hoogte van viaduct A27,Ri. West (Herculeslaan - Stad IN),Ri. Oost (De Uithof - Stad UIT),5.161633,52.084271,4987593,200654,26131
+12,Jagerskade,Ten noordwesten van de Loevenhoutsedijk,Ri. Zuidoost (Loevenhoutsedijk - Stad IN),Ri. Noordwest (Zandpad - Stad UIT),5.107287,52.106755,1127145,24489,26126
+13,Daphne Schippersbrug,Ter hoogte van Amsterdam-Rijnkanaal,Ri. Oost (Victor Hugoplantsoen - Stad IN),Ri. West (Stadsbaan Leidsche Rijn - Stad UIT),5.078735,52.087174,2264169,59918,26127
+14,Cremerstraat,Ten noordwesten van de Daalsetunnel,Ri. Zuid (JJA Goeverneurstraat - Stad IN),Ri. Noord (PA de Genestetstraat - Stad UIT),5.104782,52.094218,547080,14718,26136
+15,Kardinaal de Jongweg,Ten westen van de Blauwkapelseweg,Ri. West (Blauwkapelseweg - Stad IN),Ri. Oost (Van Everdingenlaan - Stad UIT),5.133474,52.102845,519677,27223,26127
